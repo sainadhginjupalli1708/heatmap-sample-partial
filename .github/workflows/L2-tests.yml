@@ -1,0 +1,28 @@
+# Non-compliant: workflow name and artifact name
+name: "L2 Tests"
+
+on:
+  workflow_call:
+    inputs:
+      caller_source:
+        description: "Specifies the source type (e.g., local or test framework) for the workflow."
+        required: true
+        type: string
+
+jobs:
+  L2-tests:
+    name: Build and run L2 tests
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run L2 tests (simulated)
+        run: |
+          echo '{"tests": 2, "failures": 0}' > rdkL2TestResults.json
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: l2-test-results
+          path: rdkL2TestResults.json
+          if-no-files-found: warn
