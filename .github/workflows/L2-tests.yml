@@ -1,5 +1,5 @@
 # Non-compliant: workflow name and artifact name
-name: "L2 Tests"
+name: L2-tests
 
 on:
   workflow_call:
@@ -23,6 +23,6 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: l2-test-results
+          name: artifacts-L2-partial
           path: rdkL2TestResults.json
           if-no-files-found: warn
