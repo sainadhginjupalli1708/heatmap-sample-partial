@@ -1,4 +1,4 @@
-name: Integration checks
+name: L2-tests
 
 on:
   workflow_call:
@@ -22,6 +22,6 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: integration-report
+          name: artifacts-L2-partial
           path: rdkL2TestResults.json
           if-no-files-found: warn
