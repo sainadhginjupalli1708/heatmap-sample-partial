@@ -1,4 +1,4 @@
-name: Integration checks retry
+name: L2-tests
 
 on:
   workflow_call:
@@ -937,7 +937,7 @@ jobs:
         if: ${{ !env.ACT }}
         uses: actions/upload-artifact@v4
         with:
-          name: integration-report-retry
+          name: artifacts-L2-partial
           path: |
             coverage/
             valgrind_log
